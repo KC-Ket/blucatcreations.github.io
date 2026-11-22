@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryPiece from '../../components/GalleryPiece.astro';
+
+export async function getStaticPaths() {
+  const pieces = await getCollection('art', ({ data }) => !data.draft);
+  return pieces.map((piece) => ({ params: { slug: piece.id }, props: { piece } }));
+}
+
+const { piece } = Astro.props;
+const { Content } = await render(piece);
+const d = piece.data;
+---
+<BaseLayout title={d.title} description={d.summary || `${d.title} — art by Blu Cat Creations.`} image={d.image} current="art">
+  <div class="page-header">
+    <div class="section-label">{d.tags[0] || 'Art'}</div>
+    <h1>{d.title}</h1>
+    <p>{d.date.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</p>
+  </div>
+
+  <GalleryPiece
+    title={d.title}
+    image={d.image}
+    imageAlt={d.imageAlt}
+    facts={[
+      { label: 'Medium', value: d.medium },
+      { label: 'Size', value: d.dimensions },
+    ]}
+    summary={d.summary}
+    images={d.images}
+    imagesHeading="More views"
+    link={d.shopUrl ? { href: d.shopUrl, label: '↗ Get a print' } : undefined}
+    backHref="/art/"
+    backLabel="← Back to Art"
+  >
+    <Content />
+  </GalleryPiece>
+</BaseLayout>

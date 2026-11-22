@@ -77,7 +77,7 @@ const press = defineCollection({
   schema: z.object({
     title: z.string(),
     status: z.enum(['Released', 'In Development']).default('In Development'),
-    developer: z.string().default('Blu Cat Dev'),
+    developer: z.string().default('Blu Cat Creations'),
     genre: z.string().optional(),
     platforms: z.string().optional(),
     releaseDate: z.string().optional(),
@@ -97,4 +97,49 @@ const press = defineCollection({
   }),
 });
 
-export const collections = { games, software, poems, blog, press };
+// Gallery pieces (art & bonsai). Images are site paths like /assets/images/uploads/x.jpg
+// (what the /admin media picker produces) or full https URLs.
+const imagePath = z.string().refine((u) => (u.startsWith('/') && !u.startsWith('//')) || /^https:\/\//i.test(u), 'Must be a /site/path or https URL');
+const extraImages = z
+  .array(z.object({ image: imagePath, caption: z.string().optional() }))
+  .default([]);
+
+const art = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/art' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    image: imagePath,
+    imageAlt: z.string().optional(),
+    medium: z.string().optional(),
+    dimensions: z.string().optional(),
+    summary: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    images: extraImages,
+    shopUrl: httpUrl.optional(),
+    featured: z.boolean().default(false),
+    featuredOrder: z.number().default(0),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const bonsai = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/bonsai' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    image: imagePath,
+    imageAlt: z.string().optional(),
+    species: z.string().optional(),
+    style: z.string().optional(),
+    acquired: z.string().optional(),
+    summary: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    images: extraImages,
+    featured: z.boolean().default(false),
+    featuredOrder: z.number().default(0),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { games, software, poems, blog, press, art, bonsai };

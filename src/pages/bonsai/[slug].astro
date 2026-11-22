@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GalleryPiece from '../../components/GalleryPiece.astro';
+
+export async function getStaticPaths() {
+  const trees = await getCollection('bonsai', ({ data }) => !data.draft);
+  return trees.map((tree) => ({ params: { slug: tree.id }, props: { tree } }));
+}
+
+const { tree } = Astro.props;
+const { Content } = await render(tree);
+const d = tree.data;
+---
+<BaseLayout title={d.title} description={d.summary || `${d.title} — a bonsai from the Blu Cat Creations collection.`} image={d.image} current="bonsai">
+  <div class="page-header">
+    <div class="section-label">{d.tags[0] || 'Bonsai'}</div>
+    <h1>{d.title}</h1>
+    <p>Updated {d.date.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  </div>
+
+  <GalleryPiece
+    title={d.title}
+    image={d.image}
+    imageAlt={d.imageAlt}
+    facts={[
+      { label: 'Species', value: d.species },
+      { label: 'Style', value: d.style },
+      { label: 'Acquired', value: d.acquired },
+    ]}
+    summary={d.summary}
+    images={d.images}
+    imagesHeading="Progression"
+    backHref="/bonsai/"
+    backLabel="← Back to Bonsai"
+  >
+    <Content />
+  </GalleryPiece>
+</BaseLayout>

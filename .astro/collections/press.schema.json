@@ -14,7 +14,7 @@
       ]
     },
     "developer": {
-      "default": "Blu Cat Dev",
+      "default": "Blu Cat Creations",
       "type": "string"
     },
     "genre": {

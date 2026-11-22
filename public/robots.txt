@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /.well-known/
 Disallow: /.github/
-Sitemap: https://blucatdev.com/sitemap.xml
+Sitemap: https://blucatcreations.com/sitemap.xml

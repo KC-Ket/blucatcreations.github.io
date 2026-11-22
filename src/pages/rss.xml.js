@@ -21,8 +21,8 @@ export async function GET(context) {
   ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({
-    title: 'Blu Cat Dev — Writing',
-    description: 'Dev logs, game design notes, and poetry from Blu Cat Dev.',
+    title: 'Blu Cat Creations — Writing',
+    description: 'Dev logs, game design notes, and poetry from Blu Cat Creations.',
     site: context.site,
     items,
   });

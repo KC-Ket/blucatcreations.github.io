@@ -5,12 +5,12 @@
 
 ## 1. Acceptance of Terms
 
-By accessing and using this website ([https://blucatdev.com](https://blucatdev.com)), you agree to be bound by these Terms of Service. If you do not agree to any part of these terms, you must not use this website.
+By accessing and using this website ([https://blucatcreations.com](https://blucatcreations.com)), you agree to be bound by these Terms of Service. If you do not agree to any part of these terms, you must not use this website.
 
 ## 2. Intellectual Property Rights
 
 ### 2.1 Website Content
-All content on this website, including but not limited to text, graphics, images, audio, video, game assets, code, and design, is the exclusive property of Blu Cat Dev or its content suppliers and is protected by copyright and other intellectual property laws.
+All content on this website, including but not limited to text, graphics, images, audio, video, game assets, code, and design, is the exclusive property of Blu Cat Creations or its content suppliers and is protected by copyright and other intellectual property laws.
 
 ### 2.2 License Grant
 We grant you a limited, non-exclusive, non-transferable license to:
@@ -30,7 +30,7 @@ You may NOT:
 ## 3. Creative Products & Intellectual Property
 
 ### 3.1 Games
-Games published under the Blu Cat Dev brand (including but not limited to Cat Pong, Elgem TD, For The Nuts, and any other titles) are protected intellectual property. You may:
+Games published under the Blu Cat Creations brand (including but not limited to Cat Pong, Elgem TD, For The Nuts, and any other titles) are protected intellectual property. You may:
 - Play and enjoy games for personal use
 - Record gameplay for personal enjoyment or educational purposes (with attribution)
 - Share non-spoiler reviews and critiques
@@ -45,7 +45,7 @@ You may NOT:
 - Extract game assets (sprites, audio, models, textures, code, etc.) for reuse in other projects
 
 ### 3.2 Software
-Software distributed by Blu Cat Dev (including but not limited to the File Organiser App, utilities, tools, and other applications) is protected intellectual property. You may:
+Software distributed by Blu Cat Creations (including but not limited to the File Organiser App, utilities, tools, and other applications) is protected intellectual property. You may:
 - Use the software for personal, non-commercial purposes as permitted by the applicable licence
 - Install and run the software on your own devices
 - Provide feedback and report bugs responsibly
@@ -62,7 +62,7 @@ You may NOT:
 ### 3.3 Poetry, Writing & Creative Content
 All written content, poetry, blog posts, dev logs, short stories, and other creative works published on this website are protected by copyright. You may:
 - Read and enjoy the content for personal use
-- Share or link to the content with proper attribution to Blu Cat Dev
+- Share or link to the content with proper attribution to Blu Cat Creations
 - Quote excerpts for criticism, commentary, analysis, or educational purposes (fair use)
 - Use content in academic or research contexts with proper citation
 
@@ -101,7 +101,7 @@ We do not warrant that:
 
 ## 6. Limitation of Liability
 
-TO THE FULLEST EXTENT PERMITTED BY LAW, BLU CAT DEV SHALL NOT BE LIABLE FOR:
+TO THE FULLEST EXTENT PERMITTED BY LAW, BLU CAT CREATIONS SHALL NOT BE LIABLE FOR:
 - Any indirect, incidental, special, consequential, or punitive damages
 - Loss of data, revenue, profits, or business opportunity
 - Damage to your device or software
@@ -112,7 +112,7 @@ Even if we have been advised of the possibility of such damages.
 
 ## 7. Indemnification
 
-You agree to indemnify and hold harmless Blu Cat Dev, its affiliates, and their respective officers, directors, employees, and agents from any claims, damages, or costs arising from:
+You agree to indemnify and hold harmless Blu Cat Creations, its affiliates, and their respective officers, directors, employees, and agents from any claims, damages, or costs arising from:
 - Your use of the website
 - Your violation of these Terms
 - Your infringement of any third-party rights
@@ -150,9 +150,9 @@ Any disputes arising from these Terms or the use of this website shall be subjec
 
 For questions about these Terms of Service, please contact:
 
-**Blu Cat Dev**  
+**Blu Cat Creations**  
 Email: [contact email to be added]  
-Website: [https://blucatdev.com](https://blucatdev.com)
+Website: [https://blucatcreations.com](https://blucatcreations.com)
 
 ---
 

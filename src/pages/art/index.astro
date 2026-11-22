@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+// Featured first (by featuredOrder), then newest first
+const pieces = (await getCollection('art', ({ data }) => !data.draft)).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  if (a.data.featured) return a.data.featuredOrder - b.data.featuredOrder;
+  return b.data.date.valueOf() - a.data.date.valueOf();
+});
+
+const items = pieces.map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  image: p.data.image,
+  imageAlt: p.data.imageAlt,
+  meta: [p.data.medium, p.data.date.getFullYear()].filter(Boolean).join(' · '),
+  tags: p.data.tags,
+}));
+---
+<BaseLayout title="Art" current="art" description="Paintings, drawings and digital art from Blu Cat Creations.">
+  <div class="page-header">
+    <img class="page-icon" src="/assets/images/icons/craft/art-solid-dark.svg" alt="" width="44" height="44" />
+    <div class="section-label">Gallery</div>
+    <h1>Art</h1>
+    <p>Paintings, sketches, and digital pieces — made for the joy of it.</p>
+  </div>
+
+  <section class="section">
+    <Gallery
+      items={items}
+      basePath="/art/"
+      icon="art"
+      emptyTitle="The gallery is being hung"
+      emptyText="The first pieces are on their way. Check back soon."
+    />
+  </section>
+</BaseLayout>

@@ -105,6 +105,66 @@ collections:
       - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
+  - name: "art"
+    label: "Art"
+    label_singular: "Art piece"
+    folder: "src/content/art"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "yyyy-MM-dd", time_format: false, picker_utc: true }
+      - { label: "Main Image", name: "image", widget: "image" }
+      - { label: "Image description (for screen readers)", name: "imageAlt", widget: "string", required: false }
+      - { label: "Medium", name: "medium", widget: "string", required: false, hint: "e.g. Acrylic on canvas, Digital, Watercolour" }
+      - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
+      - { label: "Summary (shown on the card)", name: "summary", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - label: "Extra Images"
+        name: "images"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Image", name: "image", widget: "image" }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+      - { label: "Shop / Print URL", name: "shopUrl", widget: "string", required: false }
+      - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false }
+      - { label: "Featured Priority", name: "featuredOrder", widget: "number", default: 0, required: false }
+      - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
+      - { label: "Write-up", name: "body", widget: "markdown", required: false }
+
+  - name: "bonsai"
+    label: "Bonsai"
+    label_singular: "Tree"
+    folder: "src/content/bonsai"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Name", name: "title", widget: "string" }
+      - { label: "Last Updated", name: "date", widget: "datetime", date_format: "yyyy-MM-dd", time_format: false, picker_utc: true }
+      - { label: "Main / Current Photo", name: "image", widget: "image" }
+      - { label: "Image description (for screen readers)", name: "imageAlt", widget: "string", required: false }
+      - { label: "Species", name: "species", widget: "string", required: false }
+      - { label: "Style", name: "style", widget: "string", required: false, hint: "e.g. Informal upright, Cascade, Literati" }
+      - { label: "Acquired", name: "acquired", widget: "string", required: false, hint: "e.g. 2022, nursery stock" }
+      - { label: "Summary (shown on the card)", name: "summary", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - label: "Progression Photos (oldest first)"
+        name: "images"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Image", name: "image", widget: "image" }
+          - { label: "Caption", name: "caption", widget: "string", required: false, hint: "e.g. 2024 — after repot" }
+      - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false }
+      - { label: "Featured Priority", name: "featuredOrder", widget: "number", default: 0, required: false }
+      - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
+      - { label: "Journal / Care Notes", name: "body", widget: "markdown", required: false }
+
   - name: "press"
     label: "Press Kits"
     folder: "src/content/press"
@@ -119,7 +179,7 @@ collections:
         widget: "select"
         options: ["Released", "In Development"]
         default: "In Development"
-      - { label: "Developer", name: "developer", widget: "string", default: "Blu Cat Dev" }
+      - { label: "Developer", name: "developer", widget: "string", default: "Blu Cat Creations" }
       - { label: "Genre", name: "genre", widget: "string", required: false }
       - { label: "Platforms", name: "platforms", widget: "string", required: false }
       - { label: "Release Date", name: "releaseDate", widget: "string", required: false }

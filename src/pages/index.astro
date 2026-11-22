@@ -6,6 +6,26 @@ const games = (await getCollection('games', ({ data }) => !data.draft));
 const software = (await getCollection('software', ({ data }) => !data.draft));
 const blogPosts = (await getCollection('blog', ({ data }) => !data.draft));
 const poems = (await getCollection('poems', ({ data }) => !data.draft));
+const art = (await getCollection('art', ({ data }) => !data.draft));
+const bonsai = (await getCollection('bonsai', ({ data }) => !data.draft));
+
+// Art & bonsai previews: featured first, then newest — 4 of each
+const galleryOrder = <T extends { data: { featured: boolean; featuredOrder: number; date: Date } }>(list: T[]) =>
+  [...list].sort((a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    if (a.data.featured) return a.data.featuredOrder - b.data.featuredOrder;
+    return b.data.date.valueOf() - a.data.date.valueOf();
+  }).slice(0, 4);
+const recentArt = galleryOrder(art);
+const recentBonsai = galleryOrder(bonsai);
+
+const crafts = [
+  { id: 'games', label: 'Games', href: '/games/' },
+  { id: 'software', label: 'Software', href: '/software/' },
+  { id: 'writing', label: 'Writing', href: '/writing/' },
+  { id: 'art', label: 'Art', href: '/art/' },
+  { id: 'bonsai', label: 'Bonsai', href: '/bonsai/' },
+];
 
 // Pick the highest-priority featured item across games & software for the hero.
 const gamesFeatured = games.filter((item) => item.data.featured).map((item) => ({ item, type: 'games' as const }));
@@ -52,15 +72,15 @@ const heroStyle = featured?.data.bgImage
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-content">
       <div>
-        <p class="hero-eyebrow">Blu Cat Dev · Australia</p>
+        <p class="hero-eyebrow">Blu Cat Creations · Australia</p>
         <h1 class="hero-title" style="font-weight: 700;">
           <span class="accent-cyan">Games</span> and<br>
           <span class="accent-ember">stories</span> that<br>
           <em style="color: var(--text-primary);">linger...</em>
         </h1>
         <p class="hero-sub">
-          Indie game developer and writer, making things part-time from Newcastle.
-          Crafting worlds in Unity, telling stories in prose and code.
+          A one-person creative studio in Newcastle, NSW. Games and software,
+          poems and dev logs, art, and a slowly growing bonsai collection.
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary"
@@ -138,6 +158,22 @@ const heroStyle = featured?.data.bgImage
         )}
       </div>
     </div>
+  </section>
+
+  <!-- WHAT I MAKE -->
+  <section class="section" aria-labelledby="home-crafts-heading" style="padding-top:var(--space-lg);padding-bottom:var(--space-lg);">
+    <h2 id="home-crafts-heading" class="sr-only">What I make</h2>
+    <nav class="craft-strip" aria-label="What I make">
+      {crafts.map((c) => (
+        <a class="craft-link" href={c.href}>
+          <span class="craft-icon" aria-hidden="true">
+            <img class="icon-solid" src={`/assets/images/icons/craft/${c.id}-solid-dark.svg`} alt="" width="48" height="48" />
+            <img class="icon-outline" src={`/assets/images/icons/craft/${c.id}-outline-dark.svg`} alt="" width="48" height="48" />
+          </span>
+          {c.label}
+        </a>
+      ))}
+    </nav>
   </section>
 
   <!-- GAMES PREVIEW -->
@@ -255,13 +291,65 @@ const heroStyle = featured?.data.bgImage
     </>
   )}
 
+  <!-- ART PREVIEW -->
+  {recentArt.length > 0 && (
+    <>
+      <hr class="divider" />
+      <section class="section" aria-labelledby="home-art-heading">
+        <div class="section-label">Art</div>
+        <h2 id="home-art-heading">Made by <em>hand</em> (and stylus)</h2>
+        <p style="margin-bottom:2rem;max-width:500px;">Paintings, sketches, and digital pieces.</p>
+        <div class="gallery-grid">
+          {recentArt.map((p) => (
+            <a class="gallery-card" href={`/art/${p.id}/`}>
+              <div class="gallery-thumb"><img src={p.data.image} alt={p.data.imageAlt || ''} loading="lazy" decoding="async" /></div>
+              <div class="gallery-body">
+                <h3 class="gallery-title">{p.data.title}</h3>
+                {p.data.medium && <p class="gallery-meta">{p.data.medium}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+        <div style="margin-top:1.5rem;text-align:right;">
+          <a class="btn btn-secondary btn-sm" href="/art/">View All Art →</a>
+        </div>
+      </section>
+    </>
+  )}
+
+  <!-- BONSAI PREVIEW -->
+  {recentBonsai.length > 0 && (
+    <>
+      <hr class="divider" />
+      <section class="section" aria-labelledby="home-bonsai-heading">
+        <div class="section-label">Bonsai</div>
+        <h2 id="home-bonsai-heading">Growing <em>slowly</em>, on purpose</h2>
+        <p style="margin-bottom:2rem;max-width:500px;">Trees from the collection, with progress photos and care notes.</p>
+        <div class="gallery-grid">
+          {recentBonsai.map((t) => (
+            <a class="gallery-card" href={`/bonsai/${t.id}/`}>
+              <div class="gallery-thumb"><img src={t.data.image} alt={t.data.imageAlt || ''} loading="lazy" decoding="async" /></div>
+              <div class="gallery-body">
+                <h3 class="gallery-title">{t.data.title}</h3>
+                {t.data.species && <p class="gallery-meta">{t.data.species}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+        <div style="margin-top:1.5rem;text-align:right;">
+          <a class="btn btn-secondary btn-sm" href="/bonsai/">View All Bonsai →</a>
+        </div>
+      </section>
+    </>
+  )}
+
   <!-- QUICK ABOUT -->
   <hr class="divider" />
   <section class="section" aria-labelledby="home-about-heading">
     <div class="section-label">About</div>
     <div class="quick-about">
       <div class="quick-about-avatar" aria-hidden="true">
-        <img src="/assets/images/avatar.png" alt="Profile photo" onerror="this.outerHTML='🐱'" />
+        <img src="/assets/images/avatar.png" alt="" />
       </div>
       <div>
         <p class="quick-about-text">

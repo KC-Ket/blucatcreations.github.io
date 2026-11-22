@@ -1,7 +1,7 @@
 ---
 title: "Cat Pong"
 status: "Released"
-developer: "Blu Cat Dev"
+developer: "Blu Cat Creations"
 genre: "Arcade"
 platforms: "Browser (itch.io)"
 price: "Free"

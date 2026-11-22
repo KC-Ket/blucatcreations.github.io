@@ -2,7 +2,7 @@
 
 ## Reporting Security Vulnerabilities
 
-If you discover a security vulnerability in this website or its services, please report it responsibly to **security@blucatdev.com** (contact email to be updated).
+If you discover a security vulnerability in this website or its services, please report it responsibly to **blucatdev@gmail.com**.
 
 **Please do NOT:**
 - Open a public GitHub issue for security vulnerabilities
@@ -29,8 +29,8 @@ We aim to:
 ## Scope
 
 This security policy applies to:
-- The website at [https://blucatdev.com](https://blucatdev.com)
-- Any APIs or services hosted under the blucatdev.com domain
+- The website at [https://blucatcreations.com](https://blucatcreations.com)
+- Any APIs or services hosted under the blucatcreations.com domain
 
 ## Out of Scope
 
@@ -78,7 +78,7 @@ In the event of a confirmed security incident:
 
 ## Contact
 
-**Security Contact:** security@blucatdev.com (email to be configured)
+**Security Contact:** blucatdev@gmail.com
 
 ---
 

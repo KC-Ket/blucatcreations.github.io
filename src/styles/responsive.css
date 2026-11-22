@@ -1,12 +1,63 @@
 /* ============================================================
-   BLU CAT DEV — Responsive / Media Queries
+   BLU CAT CREATIONS — Responsive / Media Queries
    ============================================================ */
+
+/* ── Always-on overflow guards (every screen size) ──
+   Stops any single wide thing (a long URL, an image, a table, an embed)
+   from making the whole page wider than the phone screen. */
+html { overflow-x: clip; }
+
+img, svg, video, iframe { max-width: 100%; }
+img, video { height: auto; }
+
+.prose,
+.about-story,
+.page-header,
+.blog-card,
+.game-card,
+.gallery-card {
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 0;
+}
+
+/* Text inputs with font-size < 16px make iPhone Safari zoom the whole page
+   in when tapped — and it stays zoomed. Keep form fields at 16px on touch
+   screens so that never happens. (input:not(...) beats single-class rules.) */
+@media (max-width: 900px), (pointer: coarse) {
+  input:not([type="hidden"]), select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* ── Collapse nav to hamburger: ≤ 1080px ──
+   (7 sections + the Steam button no longer fit on one row below this) */
+@media (max-width: 1080px) {
+  .nav-links { display: none; flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .nav-links.open {
+    display: flex;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    background: rgba(10,18,39,0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+  }
+  .nav-links.open .nav-link { width: 100%; text-align: left; padding: 0.8rem 1rem; font-size: 0.8rem; }
+  .nav-links.open .nav-cta  { width: 100%; text-align: center; margin: 0.5rem 0 0; padding: 0.8rem 1rem; }
+  .nav-hamburger { display: flex; }
+}
 
 /* ── Tablet: ≤ 900px ── */
 @media (max-width: 900px) {
 
   .hero-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding: 3rem var(--space-lg);
   }
@@ -23,6 +74,7 @@
   .fact-sheet { grid-template-columns: 1fr; }
 
   .newsletter-inner { flex-direction: column; align-items: flex-start; }
+  .newsletter-inner > div { width: 100%; }
   .newsletter-input { width: 100%; }
 
   .press-contact-bar { flex-direction: column; align-items: flex-start; }
@@ -30,6 +82,8 @@
   .quick-about { grid-template-columns: 1fr; gap: 1.25rem; }
 
   .gang-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .art-detail { grid-template-columns: 1fr; }
 }
 
 /* ── Mobile: ≤ 640px ── */
@@ -40,46 +94,49 @@
     --space-xl: 3rem;
   }
 
-  /* Nav — show hamburger, hide links */
-  .nav-links { display: none; flex-direction: column; gap: 0.25rem; }
-  .nav-links.open {
-    display: flex;
-    position: fixed;
-    top: var(--nav-h);
-    left: 0; right: 0;
-    background: rgba(10,18,39,0.98);
-    backdrop-filter: blur(12px);
-    padding: 1rem;
-    border-bottom: 1px solid var(--border);
-    z-index: 99;
-  }
-  .nav-links.open .nav-link { width: 100%; text-align: left; padding: 0.65rem 1rem; }
-  .nav-links.open .nav-cta  { width: 100%; text-align: center; margin: 0.25rem 0 0; }
-  .nav-hamburger { display: flex; }
-
   .hero-content { padding: 2.5rem var(--space-lg); }
   .hero-title   { font-size: clamp(2rem, 8vw, 2.8rem); }
   .hero-visual  { grid-template-columns: 1fr; }
   .hero-card    { flex-direction: column !important; }
   .hero-card > div:last-child { width: 100% !important; height: 120px !important; max-width: 200px; margin-top: 0.75rem; }
+  .hero-card > div:first-child { max-width: 100% !important; }
+  .hero-card > div:last-child:not(:first-child) { flex-basis: auto !important; padding: 0 !important; height: auto !important; max-width: 160px; }
+  .hero-ctas .btn { white-space: normal; text-align: center; line-height: 1.3; }
 
   .games-grid { grid-template-columns: 1fr; }
   .blog-grid  { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 
   .gang-grid { grid-template-columns: 1fr; }
 
-  .tabs { margin: 0 var(--space-lg); overflow-x: auto; }
+  .tabs { margin: 0 var(--space-lg); padding: 0; overflow-x: auto; }
+  .tab-btn { padding: 0.9rem 1rem; flex: 1 0 auto; }
+
+  .page-header { padding: 2.5rem var(--space-lg) 2rem; }
 
   .presskit-header { flex-direction: column; align-items: flex-start; }
 
-  .footer-inner { flex-direction: column; gap: 1rem; }
-  .footer-links { gap: 0.75rem; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .footer-links { gap: 0.75rem 1rem; }
 
   .newsletter-form { flex-direction: column; }
   .newsletter-input { width: 100%; }
 
+  .craft-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Long-form reading on phones */
+  .prose { font-size: 1rem; }
+  .prose p, .prose li { font-size: 1rem; }
+  .poem { font-size: 1.05rem; line-height: 1.75; }
+
   h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+}
+
+/* ── Very small phones: ≤ 360px ── */
+@media (max-width: 360px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .nav-logo-img { height: 32px; }
 }
 
 /* ── Reduced motion ── */

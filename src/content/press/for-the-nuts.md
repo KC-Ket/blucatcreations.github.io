@@ -1,7 +1,7 @@
 ---
 title: "For The Nuts"
 status: "Released"
-developer: "Blu Cat Dev"
+developer: "Blu Cat Creations"
 genre: "Action"
 platforms: "Browser (itch.io)"
 price: "Free"

@@ -29,8 +29,8 @@ We aim to:
 ## Scope
 
 This security policy applies to:
-- The website at [https://blucatdev.com](https://blucatdev.com)
-- Any APIs or services hosted under the blucatdev.com domain
+- The website at [https://blucatcreations.com](https://blucatcreations.com)
+- Any APIs or services hosted under the blucatcreations.com domain
 
 ## Out of Scope
 

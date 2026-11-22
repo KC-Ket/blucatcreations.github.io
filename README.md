@@ -1,4 +1,6 @@
-# Blu Cat Dev — Website
+# Blu Cat Creations — Website
+
+> Rebranded from Blu Cat Dev in Nov 2026. Domain move steps: see [REBRAND-SETUP.md](REBRAND-SETUP.md).
 
 Built with [Astro](https://astro.build) + content collections, deployed to GitHub Pages
 via GitHub Actions, with [Decap CMS](https://decapcms.org) for browser-based editing.
@@ -14,7 +16,7 @@ npm run preview  # preview the production build
 
 ## Adding content
 
-Every game, software item, blog post, poem, and press kit is a single markdown file with
+Every game, software item, blog post, poem, art piece, bonsai tree, and press kit is a single markdown file with
 frontmatter. Drop a new file into the matching folder and a card + page appear automatically:
 
 | Type      | Folder                  | Appears at                  |
@@ -23,6 +25,8 @@ frontmatter. Drop a new file into the matching folder and a card + page appear a
 | Software  | `src/content/software/` | `/software/` and `/software/<slug>/` |
 | Blog      | `src/content/blog/`     | `/writing/` and `/writing/blog/<slug>/` |
 | Poems     | `src/content/poems/`    | `/writing/` and `/writing/poems/<slug>/` |
+| Art       | `src/content/art/`      | `/art/` and `/art/<slug>/` |
+| Bonsai    | `src/content/bonsai/`   | `/bonsai/` and `/bonsai/<slug>/` |
 | Press kits| `src/content/press/`    | `/press/` |
 
 Set `draft: true` in frontmatter to hide an entry from the live site without deleting it.
@@ -31,14 +35,16 @@ Set `featured: true` (and a `featuredOrder` number) on a game or software entry 
 it on the homepage hero. If it has a `bgImage`, that image is used as the hero background.
 
 See the existing files in each folder for the full list of frontmatter fields, or use the
-`/admin` editor (below), which has a form for every field.
+`/admin` editor (below), which has a form for every field. Filled-in examples for art and
+bonsai live in `docs/templates/`.
 
 ## Deployment
 
 This repo deploys via `.github/workflows/deploy.yml` on every push to `main`.
 
 **One-time setup:** in the repo's GitHub Settings → Pages, set "Source" to **GitHub
-Actions**. The custom domain (`blucatdev.com`, via `CNAME`) stays configured as before.
+Actions**. The custom domain (`blucatcreations.com`) is set in Settings → Pages → Custom domain.
+`blucatdev.com` is forwarded to it at Porkbun.
 
 ## Admin / CMS setup (Decap CMS)
 
@@ -55,7 +61,7 @@ GitHub Pages has no built-in OAuth provider, so logins go through a small free p
 2. Create a GitHub OAuth App (GitHub Settings → Developer settings → OAuth Apps) pointing
    its callback URL at your deployed worker.
 3. Update `public/admin/config.yml` — replace `base_url` with your worker's URL.
-4. Visit `https://blucatdev.com/admin/` and log in with GitHub.
+4. Visit `https://blucatcreations.com/admin/` and log in with GitHub.
 
 Until step 1–3 are done, `/admin` will load but login will fail.
 
@@ -68,8 +74,12 @@ Upload images through the `/admin` media picker — they're saved to
 
 ### Branding images — done
 
-All in place in `public/assets/images/`: `logo-nav.png`, `favicon-16.png`, `favicon-32.png`,
-`apple-touch-icon.png`, `og-image.png`, `avatar.png`.
+Blu Cat Creations brand files, copied from the brand pack:
+- `public/assets/images/brand/` — `lockup-banner-dark.svg` (nav logo), `mark-dark.svg` (footer), `lockup-stacked-dark.svg`
+- `public/favicon.svg` (switches colour with light/dark mode), `public/favicon.ico`
+- `public/assets/images/` — `favicon-16/32/48.png`, `apple-touch-icon.png`, `android-chrome-192/512.png`,
+  `og-image.png` (link preview), `avatar.png`
+- `public/assets/images/icons/craft/` — games/software/writing/art/bonsai/tabletop icons (solid + outline)
 
 ### Social / external link icons — done
 

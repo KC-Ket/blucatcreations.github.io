@@ -7,17 +7,17 @@ export interface Props {
   title: string;
   description?: string;
   image?: string;
-  current?: 'home' | 'games' | 'software' | 'writing' | 'about' | 'press';
+  current?: 'home' | 'games' | 'software' | 'writing' | 'art' | 'bonsai' | 'about' | 'press';
 }
 
 const {
   title,
-  description = 'Indie game developer and writer based in Newcastle, NSW, Australia. Making games part-time in Unity.',
+  description = 'Games, software, writing, art and bonsai from Newcastle, NSW, Australia. A one-person creative studio making things part-time.',
   image = '/assets/images/og-image.png',
   current = 'home',
 } = Astro.props;
 
-const pageTitle = title === 'Home' ? 'Blu Cat Dev — Indie Game Dev & Writer' : `${title} · Blu Cat Dev`;
+const pageTitle = title === 'Home' ? 'Blu Cat Creations — Games, Writing, Art & Bonsai' : `${title} · Blu Cat Creations`;
 ---
 <!DOCTYPE html>
 <html lang="en-AU">
@@ -26,7 +26,7 @@ const pageTitle = title === 'Home' ? 'Blu Cat Dev — Indie Game Dev & Writer' :
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="description" content={description} />
-  <meta name="author" content="Blu Cat Dev" />
+  <meta name="author" content="Blu Cat Creations" />
   <meta name="theme-color" content="#0a1227" />
 
   <!-- Security & Privacy Meta Tags -->
@@ -34,17 +34,18 @@ const pageTitle = title === 'Home' ? 'Blu Cat Dev — Indie Game Dev & Writer' :
   <meta name="color-scheme" content="light dark" />
 
   <!-- Copyright & Intellectual Property -->
-  <meta name="copyright" content="© 2025 Blu Cat Dev. All rights reserved." />
+  <meta name="copyright" content="© 2025 Blu Cat Creations. All rights reserved." />
 
   <!-- Security & Compliance Info -->
   <link rel="security.txt" href="/.well-known/security.txt" />
   <meta name="rating" content="general" />
 
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-  <link rel="alternate" type="application/rss+xml" title="Blu Cat Dev — Writing" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Blu Cat Creations — Writing" href="/rss.xml" />
 
   <!-- Open Graph / Social sharing -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blu Cat Creations" />
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
@@ -59,6 +60,8 @@ const pageTitle = title === 'Home' ? 'Blu Cat Dev — Indie Game Dev & Writer' :
   <title>{pageTitle}</title>
 
   <!-- Favicon -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />

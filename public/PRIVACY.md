@@ -5,7 +5,7 @@
 
 ## Overview
 
-Blu Cat Dev ("we," "us," "our," or "our website") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and otherwise handle your information in relation to our website at [blucatdev.com](https://blucatdev.com).
+Blu Cat Creations ("we," "us," "our," or "our website") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and otherwise handle your information in relation to our website at [blucatdev.com](https://blucatcreations.com).
 
 ## 1. Information We Collect
 
@@ -75,9 +75,9 @@ We may update this Privacy Policy to reflect changes in our practices or applica
 
 For questions about this Privacy Policy or to exercise your privacy rights, please contact:
 
-**Blu Cat Dev**  
+**Blu Cat Creations**  
 Email: [contact email to be added]  
-Website: [https://blucatdev.com](https://blucatdev.com)
+Website: [https://blucatcreations.com](https://blucatcreations.com)
 
 ## 11. Compliance
 

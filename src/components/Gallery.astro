@@ -1,0 +1,73 @@
+---
+// Searchable image gallery used by /art/ and /bonsai/.
+export interface GalleryItem {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  meta?: string;
+  tags: string[];
+}
+
+export interface Props {
+  items: GalleryItem[];
+  basePath: string; // e.g. "/art/"
+  icon: string; // craft icon name, e.g. "art"
+  emptyTitle: string;
+  emptyText: string;
+}
+
+const { items, basePath, icon, emptyTitle, emptyText } = Astro.props;
+---
+{items.length > 0 ? (
+  <div data-gallery>
+    {items.length > 6 && (
+      <div class="search-row">
+        <input type="text" class="search-input" data-gallery-search placeholder="Search by title, tag, or detail..." aria-label="Search the gallery" />
+      </div>
+    )}
+    <div class="gallery-grid">
+      {items.map((item) => (
+        <a
+          class="gallery-card"
+          href={`${basePath}${item.id}/`}
+          data-search={[item.title, item.meta, ...item.tags].filter(Boolean).join(' ').toLowerCase()}
+        >
+          <div class="gallery-thumb">
+            <img src={item.image} alt={item.imageAlt || ''} loading="lazy" decoding="async" />
+          </div>
+          <div class="gallery-body">
+            <h3 class="gallery-title">{item.title}</h3>
+            {item.meta && <p class="gallery-meta">{item.meta}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="wip-placeholder hidden" data-gallery-none style="margin-top:1rem;">Nothing matches that search.</p>
+  </div>
+) : (
+  <div class="wip-placeholder">
+    <img class="page-icon" style="margin:0 auto 1rem;" src={`/assets/images/icons/craft/${icon}-outline-dark.svg`} alt="" width="44" height="44" />
+    <h3>{emptyTitle}</h3>
+    <p>{emptyText}</p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const input = gallery.querySelector<HTMLInputElement>('[data-gallery-search]');
+    const none = gallery.querySelector<HTMLElement>('[data-gallery-none]');
+    if (!input) return;
+    const cards = Array.from(gallery.querySelectorAll<HTMLElement>('.gallery-card'));
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = !term || (card.dataset.search || '').includes(term);
+        card.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      none?.classList.toggle('hidden', shown > 0);
+    });
+  });
+</script>

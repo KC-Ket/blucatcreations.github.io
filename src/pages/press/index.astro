@@ -39,7 +39,7 @@ const kits = await Promise.all(
   })
 );
 ---
-<BaseLayout title="Press Kit" current="press" description="Press kits, assets, and contact details for Blu Cat Dev games and software.">
+<BaseLayout title="Press Kit" current="press" description="Press kits, assets, and contact details for Blu Cat Creations games and software.">
   <div class="page-header">
     <div class="section-label">Press &amp; Media</div>
     <h1>Press <em>Kit</em></h1>
@@ -57,8 +57,8 @@ const kits = await Promise.all(
 
     <div class="studio-bio" style="margin-bottom:1.5rem;">
       <h3>Studio Bio — Third Person (copy/paste ready)</h3>
-      <p>Blu Cat Dev is a solo independent game development studio based in Newcastle, New South Wales, Australia.
-      Working part-time and independently, Blu Cat Dev focuses on considered design, honest storytelling,
+      <p>Blu Cat Creations (formerly Blu Cat Dev) is a solo independent creative studio based in Newcastle, New South Wales, Australia.
+      Working part-time and independently, Blu Cat Creations focuses on considered design, honest storytelling,
       and games that respect the player's time.</p>
       <p class="bio-copy">↑ Feel free to use this text in articles and features without modification.</p>
     </div>
@@ -71,7 +71,7 @@ const kits = await Promise.all(
         <div class="presskit-card presskit-collapsible" style="margin-bottom:1rem;">
           <button class="presskit-header-toggle" aria-expanded="false" style="width:100%;text-align:left;background:none;border:none;padding:0;cursor:pointer;">
             <div class="presskit-header" style="padding:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
-              <div style="flex:1;min-width:300px;">
+              <div style="flex:1 1 260px;min-width:0;">
                 <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
                   <h3 style="margin:0;">{kit.data.title}</h3>
                   <span class="tag tag-cyan">{(kit.gameData?.status || kit.data.status).toUpperCase()}</span>

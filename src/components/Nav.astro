@@ -1,27 +1,27 @@
 ---
 export interface Props {
-  current?: 'home' | 'games' | 'software' | 'writing' | 'about' | 'press';
+  current?: 'home' | 'games' | 'software' | 'writing' | 'art' | 'bonsai' | 'about' | 'press';
 }
 const { current = 'home' } = Astro.props;
 const links = [
   { id: 'games', label: 'Games', href: '/games/' },
   { id: 'software', label: 'Software', href: '/software/' },
   { id: 'writing', label: 'Writing', href: '/writing/' },
+  { id: 'art', label: 'Art', href: '/art/' },
+  { id: 'bonsai', label: 'Bonsai', href: '/bonsai/' },
   { id: 'about', label: 'About', href: '/about/' },
   { id: 'press', label: 'Press', href: '/press/' },
 ];
 ---
 <nav class="nav" role="navigation" aria-label="Main navigation">
-  <a href="/" class="nav-logo" aria-label="Blu Cat Dev — Home">
+  <a href="/" class="nav-logo" aria-label="Blu Cat Creations — Home">
     <img
-      src="/assets/images/logo-nav.png"
-      alt="Blu Cat Dev logo"
+      src="/assets/images/brand/lockup-banner-dark.svg"
+      alt="Blu Cat Creations"
       class="nav-logo-img"
-      onerror="this.style.display='none'"
+      width="133"
+      height="38"
     />
-    <span class="nav-logo-text">
-      <span class="blu">BLU </span>CAT DEV
-    </span>
   </a>
 
   <div class="nav-links" id="nav-links" role="menubar">
@@ -30,6 +30,7 @@ const links = [
         class={`nav-link ${current === link.id ? 'active' : ''}`}
         href={link.href}
         role="menuitem"
+        aria-current={current === link.id ? 'page' : undefined}
       >
         {link.label}
       </a>

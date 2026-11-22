@@ -22,10 +22,10 @@ const { Content } = await render(post);
 
   <section class="section">
     {post.data.coverImage && (
-      <img src={post.data.coverImage} alt="" style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);margin-bottom:2rem;" />
+      <img src={post.data.coverImage} alt="" style="width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border);margin-bottom:2rem;" />
     )}
 
-    <div class="about-story">
+    <div class="prose">
       <Content />
     </div>
 

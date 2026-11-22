@@ -1,7 +1,7 @@
 // Polls the site's RSS feed and posts new items to a Discord webhook.
 // State (which items have already been posted) is tracked in .github/rss-state.json.
 
-const FEED_URL = 'https://blucatdev.com/rss.xml';
+const FEED_URL = 'https://blucatcreations.com/rss.xml';
 const STATE_PATH = '.github/rss-state.json';
 const MAX_SEEN = 200;
 

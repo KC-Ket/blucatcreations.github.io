@@ -14,7 +14,7 @@ const poemFeatured = poemRaw.filter(p => p.data.featured).sort((a, b) => a.data.
 const poemOther = poemRaw.filter(p => !p.data.featured).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const poems = [...poemFeatured, ...poemOther];
 ---
-<BaseLayout title="Writing" current="writing" description="A dev blog and poetry from Blu Cat Dev.">
+<BaseLayout title="Writing" current="writing" description="A dev blog and poetry from Blu Cat Creations.">
   <div class="page-header">
     <div class="section-label">Words</div>
     <h1>Writing</h1>
@@ -32,8 +32,8 @@ const poems = [...poemFeatured, ...poemOther];
         <span class="dot" aria-hidden="true"></span>
         Game design, Unity/C#, indie life, and developing with chronic pain.
       </div>
-      <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;">
-        <input type="text" id="blog-search" placeholder="Search by title, tag, or content..." style="flex:1;min-width:200px;background:rgba(255,255,255,0.04);border:1px solid var(--ember-border);color:var(--text-primary);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:0.75rem;padding:0.55rem 0.9rem;outline:none;transition:border-color var(--transition);" />
+      <div class="search-row">
+        <input type="text" id="blog-search" placeholder="Search by title, tag, or content..." class="search-input" aria-label="Search" />
         <select id="blog-sort">
           <option value="default">Default</option>
           <option value="a-z">A-Z</option>
@@ -69,8 +69,8 @@ const poems = [...poemFeatured, ...poemOther];
         <span class="dot" aria-hidden="true"></span>
         Selected poems — personal collection and published work.
       </div>
-      <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;">
-        <input type="text" id="poetry-search" placeholder="Search by title, tag, or content..." style="flex:1;min-width:200px;background:rgba(255,255,255,0.04);border:1px solid var(--ember-border);color:var(--text-primary);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:0.75rem;padding:0.55rem 0.9rem;outline:none;transition:border-color var(--transition);" />
+      <div class="search-row">
+        <input type="text" id="poetry-search" placeholder="Search by title, tag, or content..." class="search-input" aria-label="Search" />
         <select id="poetry-sort">
           <option value="default">Default</option>
           <option value="a-z">A-Z</option>
@@ -138,6 +138,7 @@ const poems = [...poemFeatured, ...poemOther];
       const searchTerm = (blogSearch as HTMLInputElement).value.toLowerCase();
       const sortValue = (blogSort as HTMLSelectElement).value;
       let items = Array.from(blogGrid.querySelectorAll('.blog-card'));
+      const allItems = items;
 
       // Filter
       items = items.filter(item => {
@@ -163,6 +164,7 @@ const poems = [...poemFeatured, ...poemOther];
       });
 
       // Reorder DOM
+      allItems.forEach(item => item.classList.toggle('hidden', !items.includes(item)));
       items.forEach(item => blogGrid?.appendChild(item));
     }
 
@@ -180,6 +182,7 @@ const poems = [...poemFeatured, ...poemOther];
       const searchTerm = (poetrySearch as HTMLInputElement).value.toLowerCase();
       const sortValue = (poetrySort as HTMLSelectElement).value;
       let items = Array.from(poetryList.querySelectorAll('.blog-card'));
+      const allItems = items;
 
       // Filter
       items = items.filter(item => {
@@ -205,6 +208,7 @@ const poems = [...poemFeatured, ...poemOther];
       });
 
       // Reorder DOM
+      allItems.forEach(item => item.classList.toggle('hidden', !items.includes(item)));
       items.forEach(item => poetryList?.appendChild(item));
     }
 

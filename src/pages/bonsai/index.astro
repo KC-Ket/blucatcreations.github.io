@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+// Featured first (by featuredOrder), then most recently updated
+const trees = (await getCollection('bonsai', ({ data }) => !data.draft)).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  if (a.data.featured) return a.data.featuredOrder - b.data.featuredOrder;
+  return b.data.date.valueOf() - a.data.date.valueOf();
+});
+
+const items = trees.map((t) => ({
+  id: t.id,
+  title: t.data.title,
+  image: t.data.image,
+  imageAlt: t.data.imageAlt,
+  meta: [t.data.species, t.data.style].filter(Boolean).join(' · '),
+  tags: t.data.tags,
+}));
+---
+<BaseLayout title="Bonsai" current="bonsai" description="A slowly growing bonsai collection from Newcastle, NSW — trees, progress photos and care notes.">
+  <div class="page-header">
+    <img class="page-icon" src="/assets/images/icons/craft/bonsai-solid-dark.svg" alt="" width="44" height="44" />
+    <div class="section-label">The Collection</div>
+    <h1>Bonsai</h1>
+    <p>A small collection slowly taking over the backyard. Progress photos, wins, losses, and lessons learned.</p>
+  </div>
+
+  <section class="section">
+    <Gallery
+      items={items}
+      basePath="/bonsai/"
+      icon="bonsai"
+      emptyTitle="Trees are still growing"
+      emptyText="The first trees will be added soon. Bonsai teaches patience."
+    />
+  </section>
+</BaseLayout>
