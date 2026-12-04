@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: KC-Ket/blucatdev.github.io
+  repo: KC-Ket/blucatcreations.github.io
   branch: main
   # GitHub Pages has no built-in OAuth provider, so logins are proxied
   # through a small OAuth worker. See README "Admin / CMS setup" for
