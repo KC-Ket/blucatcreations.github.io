@@ -111,8 +111,8 @@ links, business cards and search results keep working.
       profile, Linktree, Mailchimp signup/footer, email signature.
 - [ ] **Profile images & banners**: new versions for each platform are in the brand pack's
       `social/` folder.
-- [ ] **Handles & email**: still `blucatdev` (YouTube, X, itch.io, blucatdev@gmail.com,
-      the Mailchimp list). The site links still work as-is. Rename them later if you want
-      the handles to match the new brand.
+- [ ] **Handles & email**: email moved to blucatkerry@gmail.com (December 2026). Handles
+      are still `blucatdev` (YouTube, X, itch.io, the Mailchimp list). The site links still
+      work as-is. Rename them later if you want the handles to match the new brand.
 - [ ] **Press kits**: the site now lists the developer as "Blu Cat Creations". If the Steam
       store page still says "Blu Cat Dev", update it in Steamworks so they match.

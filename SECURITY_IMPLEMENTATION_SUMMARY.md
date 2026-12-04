@@ -198,10 +198,10 @@ All pages now include:
 
 ### Immediate Actions (Before Next Deployment)
 1. ✅ Update contact email addresses in:
-   - `SECURITY.md` blucatdev@gmail.com
-   - `PRIVACY.md` blucatdev@gmail.com
-   - `public/security.txt` blucatdev@gmail.com
-   - `public/.well-known/security.txt` blucatdev@gmail.com
+   - `SECURITY.md` blucatkerry@gmail.com
+   - `PRIVACY.md` blucatkerry@gmail.com
+   - `public/security.txt` blucatkerry@gmail.com
+   - `public/.well-known/security.txt` blucatkerry@gmail.com
 
 2. ✅ Test security headers via:
    - https://securityheaders.com
