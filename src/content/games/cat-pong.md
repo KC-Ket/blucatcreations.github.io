@@ -8,7 +8,7 @@ platforms:
   - WINDOWS
 status: Released
 capsuleImage: /assets/images/games/cat-pong-capsule.png
-itchUrl: https://blucatdev.itch.io/cat-pong
+itchUrl: https://blucatcreations.itch.io/cat-pong
 featured: false
 featuredOrder: 0
 pressKitAvailable: false
@@ -19,4 +19,4 @@ draft: false
 
 A personal challenge project — a cat-themed spin on the classic Pong. Made to sharpen skills and ship something complete.
 
-Available free on [itch.io](https://blucatdev.itch.io/cat-pong).
+Available free on [itch.io](https://blucatcreations.itch.io/cat-pong).

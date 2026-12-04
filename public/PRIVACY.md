@@ -5,7 +5,7 @@
 
 ## Overview
 
-Blu Cat Creations ("we," "us," "our," or "our website") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and otherwise handle your information in relation to our website at [blucatdev.com](https://blucatcreations.com).
+Blu Cat Creations ("we," "us," "our," or "our website") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and otherwise handle your information in relation to our website at [blucatcreations.com](https://blucatcreations.com).
 
 ## 1. Information We Collect
 
