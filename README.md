@@ -83,11 +83,9 @@ Blu Cat Creations brand files, copied from the brand pack:
 
 ### Social / external link icons — done
 
-`public/assets/images/icons/` has hooked-up icons in `src/components/Footer.astro` for:
-YouTube (`@blucatcreations`), Twitch (`blucatcreations`), Instagram (`blucat.creations` — the
-undotted name is taken by another business), Facebook (`blucatcreations`), X (`BluCatCreations`),
-Bluesky (`blucatcreations.com` domain handle), Discord, itch.io (`blucatcreations.itch.io`) and GitHub.
-Updated for the Blu Cat Creations rebrand, 05/12/2026.
+`src/components/Footer.astro` links three icons from `public/assets/images/icons/`: Discord,
+YouTube (`@blucatcreations`) and Linktree (`linktr.ee/blucatcreations`, which lists every other
+profile). Trimmed from the full set on 05/12/2026 — the other platform icons are still in the folder.
 
 ### Game assets
 
