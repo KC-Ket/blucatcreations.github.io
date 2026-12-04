@@ -2,7 +2,7 @@
 
 ## Reporting Security Vulnerabilities
 
-If you discover a security vulnerability in this website or its services, please report it responsibly to **blucatdev@gmail.com**.
+If you discover a security vulnerability in this website or its services, please report it responsibly to **blucatkerry@gmail.com**.
 
 **Please do NOT:**
 - Open a public GitHub issue for security vulnerabilities
@@ -78,7 +78,7 @@ In the event of a confirmed security incident:
 
 ## Contact
 
-**Security Contact:** blucatdev@gmail.com
+**Security Contact:** blucatkerry@gmail.com
 
 ---
 

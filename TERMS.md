@@ -115,7 +115,7 @@ Any disputes arising from these Terms or the use of this website shall be subjec
 For questions about these Terms of Service, please contact:
 
 **Blu Cat Creations**  
-Email: blucatdev@gmail.com  
+Email: blucatkerry@gmail.com  
 Website: [https://blucatcreations.com](https://blucatcreations.com)
 
 ---
