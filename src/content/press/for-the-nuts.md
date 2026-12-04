@@ -10,7 +10,7 @@ order: 3
 draft: false
 assets:
   - label: "↗ Play on itch.io"
-    url: "https://blucatdev.itch.io/for-the-nuts"
+    url: "https://blucatcreations.itch.io/for-the-nuts"
 ---
 
 A game jam entry. Fast-paced action built under jam constraints — available free on itch.io.

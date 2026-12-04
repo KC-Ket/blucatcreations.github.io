@@ -6,7 +6,7 @@ genre: "Action"
 platforms: ["Browser"]
 status: "Released"
 category: "Other"
-itchUrl: "https://blucatdev.itch.io/for-the-nuts"
+itchUrl: "https://blucatcreations.itch.io/for-the-nuts"
 featured: false
 featuredOrder: 0
 pressKitAvailable: false
@@ -17,4 +17,4 @@ draft: false
 
 Made for a game jam. A fast-paced action/word game about one very important mission: get the nuts.
 
-Available free on [itch.io](https://blucatdev.itch.io/for-the-nuts).
+Available free on [itch.io](https://blucatcreations.itch.io/for-the-nuts).
